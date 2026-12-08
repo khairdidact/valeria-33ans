@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joyeux 33ème Anniversaire Valeria !</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #2b1e16 0%, #5c3a21 50%, #c88a2e 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 25px;
+            max-width: 750px;
+            width: 100%;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 18px;
+            color: #ffd57e;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .photo-wrapper {
+            width: 100%;
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        .photo-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        .play-btn {
+            background: linear-gradient(45deg, #e67e22, #f1c40f);
+            color: #1f140d;
+            border: none;
+            border-radius: 50px;
+            padding: 16px 36px;
+            font-size: 1.15rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 6px 20px rgba(241, 196, 15, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .play-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(241, 196, 15, 0.6);
+        }
+
+        .play-btn:active {
+            transform: translateY(1px);
+        }
+
+        .play-btn.playing {
+            background: linear-gradient(45deg, #27ae60, #2ecc71);
+            color: #fff;
+            box-shadow: 0 6px 20px rgba(46, 204, 113, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>🎉 Joyeux Anniversaire Valeria ! 🎉</h1>
+
+        <div class="photo-wrapper">
+            <!-- Assurez-vous que le nom du fichier image correspond exactement -->
+            <img src="Trois_amours_2008_pe30Mh.png" alt="Trois amours">
+        </div>
+
+        <button id="musicBtn" class="play-btn" onclick="toggleMusic()">
+            <span id="btnIcon">🎵</span>
+            <span id="btnText">Écouter la musique</span>
+        </button>
+
+        <!-- Assurez-vous que le nom du fichier audio correspond exactement -->
+        <audio id="birthdaySong" src="Joyeux_Anniversaire_Valeria_ON673W.mp3" preload="auto"></audio>
+    </div>
+
+    <script>
+        const audio = document.getElementById('birthdaySong');
+        const btn = document.getElementById('musicBtn');
+        const btnIcon = document.getElementById('btnIcon');
+        const btnText = document.getElementById('btnText');
+
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                btn.classList.add('playing');
+                btnIcon.textContent = '⏸️';
+                btnText.textContent = 'Mettre en pause';
+            } else {
+                audio.pause();
+                btn.classList.remove('playing');
+                btnIcon.textContent = '🎵';
+                btnText.textContent = 'Écouter la musique';
+            }
+        }
+
+        // Réinitialise le bouton lorsque la chanson se termine
+        audio.addEventListener('ended', () => {
+            btn.classList.remove('playing');
+            btnIcon.textContent = '🔄';
+            btnText.textContent = 'Réécouter la musique';
+        });
+    </script>
+
+</body>
+</html>
