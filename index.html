@@ -96,7 +96,7 @@
         <h1>🎉 Joyeux Anniversaire Valeria ! 🎉</h1>
 
         <div class="photo-wrapper">
-            <img src="https://githubusercontent.com" alt="Trois amours">
+            <img src="./photo.png" alt="Trois amours">
         </div>
 
         <button id="musicBtn" class="play-btn" onclick="toggleMusic()">
@@ -104,7 +104,7 @@
             <span id="btnText">Écouter la musique</span>
         </button>
 
-        <audio id="birthdaySong" src="https://githubusercontent.com" preload="auto"></audio>
+        <audio id="birthdaySong" src="./musique.mp3" preload="auto"></audio>
     </div>
 
     <script>
@@ -120,7 +120,7 @@
                     btnIcon.textContent = '⏸️';
                     btnText.textContent = 'Mettre en pause';
                 }).catch(err => {
-                    alert("Impossible de lire l'audio : " + err.message);
+                    alert("Erreur audio : " + err.message);
                 });
             } else {
                 audio.pause();
