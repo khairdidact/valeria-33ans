@@ -96,8 +96,7 @@
         <h1>🎉 Joyeux Anniversaire Valeria ! 🎉</h1>
 
         <div class="photo-wrapper">
-            <!-- Assurez-vous que le nom du fichier image correspond exactement -->
-            <img src="Trois_amours_2008_pe30Mh.png" alt="Trois amours">
+            <img src="https://githubusercontent.com" alt="Trois amours">
         </div>
 
         <button id="musicBtn" class="play-btn" onclick="toggleMusic()">
@@ -105,8 +104,7 @@
             <span id="btnText">Écouter la musique</span>
         </button>
 
-        <!-- Assurez-vous que le nom du fichier audio correspond exactement -->
-        <audio id="birthdaySong" src="Joyeux_Anniversaire_Valeria_ON673W.mp3" preload="auto"></audio>
+        <audio id="birthdaySong" src="https://githubusercontent.com" preload="auto"></audio>
     </div>
 
     <script>
@@ -117,10 +115,13 @@
 
         function toggleMusic() {
             if (audio.paused) {
-                audio.play();
-                btn.classList.add('playing');
-                btnIcon.textContent = '⏸️';
-                btnText.textContent = 'Mettre en pause';
+                audio.play().then(() => {
+                    btn.classList.add('playing');
+                    btnIcon.textContent = '⏸️';
+                    btnText.textContent = 'Mettre en pause';
+                }).catch(err => {
+                    alert("Impossible de lire l'audio : " + err.message);
+                });
             } else {
                 audio.pause();
                 btn.classList.remove('playing');
@@ -129,7 +130,6 @@
             }
         }
 
-        // Réinitialise le bouton lorsque la chanson se termine
         audio.addEventListener('ended', () => {
             btn.classList.remove('playing');
             btnIcon.textContent = '🔄';
